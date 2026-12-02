@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Application } from "../../lib/applications";
+import type { Application } from "@/lib/applications";
 
 export default function ClientApplications() {
   const [applications, setApplications] = useState<Application[]>([]);

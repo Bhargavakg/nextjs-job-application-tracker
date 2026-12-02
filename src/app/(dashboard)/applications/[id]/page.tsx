@@ -1,6 +1,6 @@
 
 import { notFound } from "next/navigation";
-import { getApplicationById } from "../../../../lib/applications";
+import { getApplicationById } from "@/lib/applications";
 
 type Props = {
   params: Promise<{

@@ -1,6 +1,6 @@
 
-import StatCard from "../../components/StatCard";
-import RecentApplications from "../../components/RecentApplications";
+import StatCard from "@/components/StatCard";
+import RecentApplications from "@/components/RecentApplications";
 
 export default function DashboardPage() {
   return (
