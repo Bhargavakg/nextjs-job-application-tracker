@@ -1,54 +1,50 @@
-import ApplicationCounter from "../../components/ApplicationCounter";
-import ApplicationFilter from "../../components/ApplicationFilter";
-import WelcomeMessage from "../../components/WelcomeMessage";
-type DashboardStats = {
-  totalApplications: number;
-  interviews: number;
-  selected: number;
-};
 
-async function getDashboardStats(): Promise<DashboardStats> {
-  return {
-    totalApplications: 25,
-    interviews: 8,
-    selected: 2,
-  };
-}
+import StatCard from "../../components/StatCard";
+import RecentApplications from "../../components/RecentApplications";
 
-export default async function DashboardPage() {
-  const stats = await getDashboardStats();
-
+export default function DashboardPage() {
   return (
-    <div>
-      <h1 className="text-3xl font-bold">
-        Dashboard
-      </h1>
+    <div className="space-y-8">
+      {/* Page Heading */}
+      <div>
+        <h1 className="text-2xl font-bold text-gray-900">
+          Dashboard
+        </h1>
 
-      <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-        <div className="rounded-xl bg-white p-6 shadow">
-          <h2>Total Applications</h2>
-          <p className="mt-3 text-3xl font-bold">
-            {stats.totalApplications}
-          </p>
-        </div>
-
-        <div className="rounded-xl bg-white p-6 shadow">
-          <h2>Interviews</h2>
-          <p className="mt-3 text-3xl font-bold">
-            {stats.interviews}
-          </p>
-        </div>
-
-        <div className="rounded-xl bg-white p-6 shadow">
-          <h2>Selected</h2>
-          <p className="mt-3 text-3xl font-bold">
-            {stats.selected}
-          </p>
-        </div>
+        <p className="mt-1 text-sm text-gray-500">
+          Track and manage your job applications.
+        </p>
       </div>
-      <ApplicationCounter />
-      <WelcomeMessage />
-      <ApplicationFilter />
+
+      {/* Statistics */}
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard
+          title="Total Applications"
+          value={25}
+          description="All applications"
+        />
+
+        <StatCard
+          title="Interviews"
+          value={8}
+          description="Interview opportunities"
+        />
+
+        <StatCard
+          title="Selected"
+          value={3}
+          description="Successful applications"
+        />
+
+        <StatCard
+          title="Rejected"
+          value={5}
+          description="Unsuccessful applications"
+        />
+      </div>
+
+      {/* Recent Applications */}
+      <RecentApplications />
     </div>
   );
 }

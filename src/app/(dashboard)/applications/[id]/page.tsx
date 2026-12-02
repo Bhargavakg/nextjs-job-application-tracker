@@ -1,5 +1,8 @@
 
-type ApplicationDetailsProps = {
+import { notFound } from "next/navigation";
+import { getApplicationById } from "../../../../lib/applications";
+
+type Props = {
   params: Promise<{
     id: string;
   }>;
@@ -7,26 +10,42 @@ type ApplicationDetailsProps = {
 
 export default async function ApplicationDetailsPage({
   params,
-}: ApplicationDetailsProps) {
+}: Props) {
   const { id } = await params;
 
+  if (!/^\d+$/.test(id)) {
+    notFound();
+  }
+
+  let application;
+
+  try {
+    application = await getApplicationById(id);
+  } catch {
+    notFound();
+  }
+
   return (
-    <div className="p-8">
+    <div>
       <h1 className="text-3xl font-bold">
         Application Details
       </h1>
 
       <div className="mt-6 rounded-xl border bg-white p-6">
         <p className="text-gray-500">
-          Application ID
+          Application ID: {application.id}
         </p>
 
-        <h2 className="mt-2 text-2xl font-bold">
-          {id}
+        <h2 className="mt-4 text-xl font-bold">
+          {application.title}
         </h2>
 
-        <p className="mt-4">
-          Here we will display complete job application details.
+        <p className="mt-4 text-gray-600">
+          {application.body}
+        </p>
+
+        <p className="mt-5 font-medium">
+          Company ID: {application.userId}
         </p>
       </div>
     </div>
