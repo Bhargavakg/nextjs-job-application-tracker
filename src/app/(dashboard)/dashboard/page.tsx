@@ -1,31 +1,54 @@
+import ApplicationCounter from "../../components/ApplicationCounter";
+import ApplicationFilter from "../../components/ApplicationFilter";
+import WelcomeMessage from "../../components/WelcomeMessage";
+type DashboardStats = {
+  totalApplications: number;
+  interviews: number;
+  selected: number;
+};
 
-export default function DashboardPage() {
+async function getDashboardStats(): Promise<DashboardStats> {
+  return {
+    totalApplications: 25,
+    interviews: 8,
+    selected: 2,
+  };
+}
+
+export default async function DashboardPage() {
+  const stats = await getDashboardStats();
+
   return (
-    <div className="p-8">
+    <div>
       <h1 className="text-3xl font-bold">
         Dashboard
       </h1>
 
-      <p className="mt-2 text-gray-600">
-        Welcome to your Job Application Tracker.
-      </p>
-
       <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-        <div className="rounded-xl bg-blue-100 p-6">
+        <div className="rounded-xl bg-white p-6 shadow">
           <h2>Total Applications</h2>
-          <p className="mt-2 text-3xl font-bold">25</p>
+          <p className="mt-3 text-3xl font-bold">
+            {stats.totalApplications}
+          </p>
         </div>
 
-        <div className="rounded-xl bg-yellow-100 p-6">
+        <div className="rounded-xl bg-white p-6 shadow">
           <h2>Interviews</h2>
-          <p className="mt-2 text-3xl font-bold">8</p>
+          <p className="mt-3 text-3xl font-bold">
+            {stats.interviews}
+          </p>
         </div>
 
-        <div className="rounded-xl bg-green-100 p-6">
+        <div className="rounded-xl bg-white p-6 shadow">
           <h2>Selected</h2>
-          <p className="mt-2 text-3xl font-bold">2</p>
+          <p className="mt-3 text-3xl font-bold">
+            {stats.selected}
+          </p>
         </div>
       </div>
+      <ApplicationCounter />
+      <WelcomeMessage />
+      <ApplicationFilter />
     </div>
   );
 }
